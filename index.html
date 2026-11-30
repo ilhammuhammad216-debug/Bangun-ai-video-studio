@@ -203,11 +203,85 @@ document.querySelectorAll(".nav button").forEach(button=>{
  button.addEventListener("click",()=>openTab(button.dataset.tab));
 });
 
-function makeScript(){
- const idea=document.getElementById("idea").value.trim();
- const duration=document.getElementById("duration").value;
- const lang=document.getElementById("language").value;
- if(!idea){alert("Masukkan ide video terlebih dahulu.");return;}
+
+function makeStoryboard(){
+ const raw=document.getElementById("storyInput").value.trim();
+ if(!raw){alert("Tempel naskah terlebih dahulu.");return;}
+
+ // Satu blok/paragraf menjadi satu scene.
+ const blocks=raw.replace(/\r/g,"").split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean);
+ const scenes=[];
+
+ blocks.forEach(block=>{
+  const lines=block.split("\n").map(x=>x.trim()).filter(Boolean);
+  let narration="", visual="", narrationStarted=false;
+
+  lines.forEach(line=>{
+   if(/^(scene|adegan)\s*\d+\s*:?\s*$/i.test(line)) return;
+   if(/^visual\s*:/i.test(line)){
+    visual=line.replace(/^visual\s*:/i,"").trim();
+    narrationStarted=false;
+    return;
+   }
+   if(/^(narration|narasi)\s*:/i.test(line)){
+    narration=line.replace(/^(narration|narasi)\s*:/i,"").trim();
+    narrationStarted=true;
+    return;
+   }
+   if(narrationStarted) narration+=(narration?" ":"")+line;
+   else if(!visual) narration+=(narration?" ":"")+line;
+   else visual+=" "+line;
+  });
+
+  narration=narration.replace(/^(scene|adegan)\s*\d+\s*:?\s*/i,"").trim();
+  if(narration) scenes.push({narration,visual});
+ });
+
+ if(!scenes.length){
+  alert("Naskah belum terbaca. Pisahkan setiap adegan dengan satu baris kosong.");
+  return;
+ }
+
+ const cameraMoves=[
+  "Camera: Wide establishing shot, followed by a slow push toward the subject.",
+  "Camera: Slow lateral tracking shot that reveals the surrounding environment.",
+  "Camera: Gentle cinematic orbit around the main subject.",
+  "Camera: Gradual pull-back to emphasize scale, distance, and isolation."
+ ];
+
+ const spaceVisuals=[
+  "A solitary rogue planet floats in a vast, nearly black starless expanse, clearly isolated from other celestial bodies.",
+  "Show the planet traveling through deep space with no visible sun or nearby star; only a few tiny, faint distant stars.",
+  "Reveal a restrained blue atmospheric rim tracing the planet's curved edge while the surrounding space remains dark.",
+  "Frame the planet as a lonely, distant world against immense empty cosmic darkness, emphasizing the scale of the universe."
+ ];
+
+ const result=scenes.map((scene,i)=>{
+  const combined=(scene.narration+" "+scene.visual).toLowerCase();
+  let description=scene.visual;
+
+  if(!description || /ilustrasikan isi narasi|tampilkan detail visual yang menarik/i.test(description)){
+   description=/planet|space|cosmic|universe|star|sun|darkness|atmosphere|ruang angkasa|bintang|matahari|gelap/i.test(combined)
+    ? spaceVisuals[i%spaceVisuals.length]
+    : "Create a cinematic shot that clearly depicts this moment: "+scene.narration;
+  }
+
+  const lighting=/planet|space|cosmic|darkness|starless|ruang angkasa/i.test(combined)
+   ? "Lighting: Very low-key deep-space lighting with a subtle blue rim glow; no bright sunlight."
+   : "Lighting: Controlled cinematic lighting that supports the mood and keeps the subject clearly visible.";
+
+  return "SCENE "+(i+1)+
+   "\nVisual: "+description+
+   "\n"+cameraMoves[i%cameraMoves.length]+
+   "\n"+lighting+
+   "\nMotion: Smooth, slow, stable movement; avoid sudden cuts or distracting motion."+
+   "\nNarration: "+scene.narration;
+ }).join("\n\n");
+
+ currentStory=result;
+ showText("storyOutput",currentStory);
+}
+
 
  let scenes=Math.max(3,Math.ceil(Number(duration)/8));
  let lines=[];
