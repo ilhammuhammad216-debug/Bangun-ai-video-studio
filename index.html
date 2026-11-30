@@ -3,38 +3,31 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10131d">
 <title>Bangun AI Video Studio</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#10131d;color:#f5f6fa;min-height:100vh}
-header{padding:20px 16px;background:#171b29;border-bottom:1px solid #30374b}
+*{box-sizing:border-box}
+body{margin:0;background:#10131d;color:#f5f6fa;font-family:Arial,sans-serif}
+header{padding:20px;background:#171b29;border-bottom:1px solid #30374b}
 .brand{font-size:20px;font-weight:bold;color:#8b9cff}
-.subtitle{font-size:12px;color:#a4a9bb;margin-top:7px}
+.subtitle,.muted{color:#a4a9bb;font-size:13px;line-height:1.6}
 main{max-width:900px;margin:auto;padding:20px 14px 45px}
-h1{font-size:25px;margin-bottom:9px}
-h2{font-size:19px;margin-bottom:14px}
-h3{font-size:15px;margin-bottom:9px}
-p{line-height:1.6}
-.muted{color:#a4a9bb;font-size:13px}
-.status{display:inline-block;margin-top:13px;background:#17372e;color:#70e2b1;padding:7px 11px;border-radius:20px;font-size:11px}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}
-.nav button{margin:0;padding:12px 5px;background:#1b2030;border:1px solid #30374b;color:#dce0f0;font-size:12px}
-.nav button.active{background:#5369db;border-color:#8294ff;color:white}
-.panel{display:none;background:#1b2030;border:1px solid #30374b;border-radius:14px;padding:17px;margin-bottom:15px}
+h1{font-size:25px}h2{font-size:19px;margin-top:0}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+button{border:0;border-radius:9px;padding:13px;background:#7186ff;color:white;font-weight:bold;cursor:pointer;margin:5px 0}
+.nav button{background:#1b2030;border:1px solid #30374b;font-size:12px}
+.nav button.active{background:#5369db}
+.panel{display:none;background:#1b2030;border:1px solid #30374b;border-radius:14px;padding:16px;margin-bottom:15px}
 .panel.active{display:block}
+label{display:block;color:#c5c9d8;font-size:13px;margin-top:10px}
 textarea,input,select{width:100%;padding:13px;margin:8px 0 13px;background:#10131d;border:1px solid #3b4258;border-radius:9px;color:white;font:inherit;font-size:14px}
-textarea{min-height:115px;resize:vertical;line-height:1.5}
-label{font-size:13px;color:#c5c9d8}
-button{border:0;border-radius:9px;padding:13px;background:#7186ff;color:white;font-size:13px;font-weight:bold;cursor:pointer;margin:5px 0}
-button.secondary{background:#30374b}
-button.danger{background:#91434c}
-button.full{width:100%}
-.output{white-space:pre-wrap;background:#10131d;border:1px solid #30374b;padding:13px;border-radius:9px;margin-top:12px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
-.card{background:#10131d;border:1px solid #30374b;border-radius:10px;padding:13px;margin:10px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1}
+textarea{min-height:110px;line-height:1.5}
+.full{width:100%}.secondary{background:#30374b}.danger{background:#91434c}
+.output,.card{white-space:pre-wrap;background:#10131d;border:1px solid #30374b;padding:13px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.output{display:none}
+.actions{display:flex;gap:8px}.actions button{flex:1}
+.status{display:inline-block;background:#17372e;color:#70e2b1;padding:7px 11px;border-radius:20px;font-size:11px}
 footer{text-align:center;color:#737b91;padding:20px;font-size:11px}
 @media(min-width:600px){.nav{grid-template-columns:repeat(6,1fr)}}
 </style>
@@ -44,15 +37,12 @@ footer{text-align:center;color:#737b91;padding:20px;font-size:11px}
  <div class="brand">✦ BANGUN AI VIDEO STUDIO</div>
  <div class="subtitle">Your AI-powered video production workspace</div>
 </header>
-
 <main>
- <section style="margin-bottom:20px">
-  <h1>Selamat Datang!</h1>
-  <p class="muted">Satu workspace untuk merencanakan, menyiapkan, dan mengelola produksi video AI.</p>
-  <span class="status">● Studio 2.0 — Prototype</span>
- </section>
+ <h1>Selamat Datang!</h1>
+ <p class="muted">Satu workspace untuk merencanakan dan menyiapkan produksi video AI.</p>
+ <span class="status">● Studio 2.1 — Prototype</span>
 
- <h2>Studio Tools</h2>
+ <h2 style="margin-top:25px">Studio Tools</h2>
  <nav class="nav">
   <button class="active" data-tab="script">📝 AI Script</button>
   <button data-tab="storyboard">🎬 Storyboard</button>
@@ -64,68 +54,56 @@ footer{text-align:center;color:#737b91;padding:20px;font-size:11px}
 
  <section class="panel active" id="script">
   <h2>📝 AI Script Studio</h2>
-  <p class="muted">Masukkan ide video. Studio akan membuat kerangka naskah awal yang bisa kamu edit.</p>
-  <label>Ide atau topik video</label>
-  <textarea id="idea" placeholder="Contoh: Planet misterius yang mengembara sendirian di luar angkasa..."></textarea>
-  <label>Durasi video</label>
+  <p class="muted">Buat kerangka naskah berdasarkan ide video.</p>
+  <label>Ide video</label>
+  <textarea id="idea" placeholder="Masukkan ide video..."></textarea>
+  <label>Durasi</label>
   <select id="duration">
    <option value="30">30 detik</option>
    <option value="60">60 detik</option>
    <option value="90">90 detik</option>
    <option value="120">2 menit</option>
   </select>
-  <label>Bahasa naskah</label>
-  <select id="language">
-   <option value="English">English</option>
-   <option value="Indonesia">Indonesia</option>
-  </select>
+  <label>Bahasa</label>
+  <select id="language"><option>English</option><option>Indonesia</option></select>
   <button class="full" onclick="makeScript()">Buat Naskah</button>
-  <div id="scriptOutput" class="output" style="display:none"></div>
+  <div id="scriptOutput" class="output"></div>
   <button class="full secondary" onclick="saveCurrent()">Simpan Proyek</button>
  </section>
 
  <section class="panel" id="storyboard">
   <h2>🎬 Storyboard Studio</h2>
-  <p class="muted">Ubah naskah menjadi daftar adegan produksi.</p>
-  <textarea id="storyInput" placeholder="Tempel naskah video di sini..."></textarea>
+  <p class="muted">Pisahkan setiap adegan dengan satu baris kosong. Satu paragraf akan menjadi satu scene.</p>
+  <textarea id="storyInput" placeholder="Tempel naskah di sini. Pisahkan setiap adegan dengan satu baris kosong..."></textarea>
   <button class="full" onclick="makeStoryboard()">Buat Storyboard</button>
-  <div id="storyOutput" class="output" style="display:none"></div>
+  <div id="storyOutput" class="output"></div>
+  <button class="full secondary" onclick="copyOutput('storyOutput')">Salin Storyboard</button>
  </section>
 
  <section class="panel" id="video">
   <h2>🎥 Video Generator</h2>
-  <p class="muted">Siapkan prompt untuk digunakan pada layanan video AI pilihanmu.</p>
+  <p class="muted">Susun prompt untuk digunakan di layanan video AI.</p>
   <label>Deskripsi visual</label>
-  <textarea id="visual" placeholder="Jelaskan objek, lokasi, gerakan kamera, pencahayaan, dan suasana..."></textarea>
-  <label>Format video</label>
-  <select id="format">
-   <option>Portrait 9:16</option>
-   <option>Landscape 16:9</option>
-   <option>Square 1:1</option>
-  </select>
+  <textarea id="visual" placeholder="Jelaskan objek, lokasi, suasana, dan gerakan..."></textarea>
+  <label>Format</label>
+  <select id="format"><option>Portrait 9:16</option><option>Landscape 16:9</option><option>Square 1:1</option></select>
   <label>Gaya visual</label>
-  <select id="style">
-   <option>Cinematic realistic 3D</option>
-   <option>Photorealistic</option>
-   <option>3D animation</option>
-   <option>Documentary style</option>
-  </select>
+  <select id="style"><option>Cinematic realistic 3D</option><option>Photorealistic</option><option>3D animation</option><option>Documentary style</option></select>
   <button class="full" onclick="makePrompt()">Susun Prompt Video</button>
-  <div id="videoOutput" class="output" style="display:none"></div>
+  <div id="videoOutput" class="output"></div>
   <button class="full secondary" onclick="copyOutput('videoOutput')">Salin Prompt</button>
  </section>
 
  <section class="panel" id="voice">
   <h2>🎙️ Voice & Music Studio</h2>
-  <p class="muted">Siapkan narasi dan arahan audio untuk proses voice-over.</p>
   <label>Teks narasi</label>
-  <textarea id="narration" placeholder="Masukkan teks narasi di sini..."></textarea>
+  <textarea id="narration" placeholder="Masukkan teks narasi..."></textarea>
   <label>Karakter suara</label>
   <select id="voiceType">
    <option>Friendly American English storytelling voice</option>
    <option>Calm documentary narrator</option>
    <option>Energetic promotional voice</option>
-   <option>Narator bahasa Indonesia yang natural</option>
+   <option>Narator Indonesia natural</option>
   </select>
   <label>Musik latar</label>
   <select id="music">
@@ -135,20 +113,20 @@ footer{text-align:center;color:#737b91;padding:20px;font-size:11px}
    <option>No background music</option>
   </select>
   <button class="full" onclick="makeAudioGuide()">Buat Arahan Audio</button>
-  <div id="voiceOutput" class="output" style="display:none"></div>
-  <button class="full secondary" onclick="copyOutput('voiceOutput')">Salin Arahan Audio</button>
+  <div id="voiceOutput" class="output"></div>
+  <button class="full secondary" onclick="copyOutput('voiceOutput')">Salin Arahan</button>
  </section>
 
  <section class="panel" id="editor">
   <h2>✂️ Auto Editor</h2>
-  <p class="muted">Checklist untuk membantu menyusun video sebelum diekspor.</p>
+  <p class="muted">Checklist pemeriksaan video sebelum ekspor.</p>
   <div id="checklist">
-   <div class="card"><label><input type="checkbox"> Semua adegan video sudah tersedia</label></div>
-   <div class="card"><label><input type="checkbox"> Narasi sudah selesai dibuat</label></div>
-   <div class="card"><label><input type="checkbox"> Musik latar sudah disiapkan</label></div>
-   <div class="card"><label><input type="checkbox"> Urutan adegan sudah benar</label></div>
-   <div class="card"><label><input type="checkbox"> Audio dan visual sudah diperiksa</label></div>
-   <div class="card"><label><input type="checkbox"> Format dan resolusi sudah sesuai</label></div>
+   <div class="card"><label><input type="checkbox"> Semua adegan tersedia</label></div>
+   <div class="card"><label><input type="checkbox"> Narasi selesai</label></div>
+   <div class="card"><label><input type="checkbox"> Musik latar disiapkan</label></div>
+   <div class="card"><label><input type="checkbox"> Urutan adegan benar</label></div>
+   <div class="card"><label><input type="checkbox"> Audio dan visual diperiksa</label></div>
+   <div class="card"><label><input type="checkbox"> Format video sesuai</label></div>
   </div>
   <p id="progress" class="muted">0 dari 6 langkah selesai.</p>
   <button class="full" onclick="updateProgress()">Periksa Progres</button>
@@ -156,12 +134,11 @@ footer{text-align:center;color:#737b91;padding:20px;font-size:11px}
 
  <section class="panel" id="export">
   <h2>📤 Export Studio</h2>
-  <p class="muted">Ekspor materi proyek menjadi file teks yang bisa disimpan atau dibagikan.</p>
   <label>Nama proyek</label>
-  <input id="projectName" placeholder="Contoh: Rogue Planet Documentary">
+  <input id="projectName" placeholder="Nama proyek...">
   <button class="full" onclick="exportProject()">Ekspor Proyek (.txt)</button>
-  <button class="full secondary" onclick="downloadData()">Cadangkan Semua Proyek (.json)</button>
-  <div id="exportOutput" class="output" style="display:none"></div>
+  <button class="full secondary" onclick="downloadData()">Cadangkan Proyek (.json)</button>
+  <div id="exportOutput" class="output"></div>
  </section>
 
  <section class="panel" id="projects">
@@ -171,22 +148,19 @@ footer{text-align:center;color:#737b91;padding:20px;font-size:11px}
 
  <section class="panel" id="help">
   <h2>ℹ️ Tentang Studio</h2>
-  <p class="muted">Versi ini adalah prototype lokal. Fitur penyusunan naskah dan prompt menggunakan template di browser, bukan AI online. Pembuatan video, suara, dan penyuntingan otomatis memerlukan integrasi layanan tambahan.</p>
-  <p class="muted" style="margin-top:10px">Data proyek disimpan di browser perangkat ini. Gunakan fitur cadangan untuk menyimpan salinannya.</p>
+  <p class="muted">Prototype ini membantu menyusun materi produksi. Fitur naskah dan prompt masih berbasis template lokal, bukan AI online. Pembuatan video, suara, dan editing otomatis memerlukan integrasi layanan tambahan.</p>
+  <p class="muted">Proyek tersimpan di browser perangkat ini. Buat cadangan secara berkala.</p>
  </section>
 
- <button class="full secondary" onclick="openTab('projects')">📁 Lihat Semua Proyek</button>
+ <button class="full secondary" onclick="openTab('projects')">📁 Lihat Proyek Tersimpan</button>
  <button class="full secondary" onclick="openTab('help')">ℹ️ Tentang Studio</button>
 </main>
-
-<footer>Bangun AI Video Studio © 2026<br>Built for creative automation.</footer>
+<footer>Bangun AI Video Studio © 2026</footer>
 
 <script>
-const KEY="bangun_ai_studio_v2";
-let currentScript="";
-let currentStory="";
-let currentPrompt="";
-let currentVoice="";
+"use strict";
+const KEY="bangun_ai_studio_v3";
+let currentScript="",currentStory="",currentPrompt="",currentVoice="";
 
 function openTab(id){
  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
@@ -195,166 +169,94 @@ function openTab(id){
  if(panel)panel.classList.add("active");
  const nav=document.querySelector('[data-tab="'+id+'"]');
  if(nav)nav.classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
  if(id==="projects")showProjects();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.tab)));
+
+function showText(id,value){
+ const el=document.getElementById(id);
+ el.textContent=value;
+ el.style.display="block";
 }
 
-document.querySelectorAll(".nav button").forEach(button=>{
- button.addEventListener("click",()=>openTab(button.dataset.tab));
-});
-
-
-function makeStoryboard(){
- const raw=document.getElementById("storyInput").value.trim();
- if(!raw){alert("Tempel naskah terlebih dahulu.");return;}
-
- // Satu blok/paragraf menjadi satu scene.
- const blocks=raw.replace(/\r/g,"").split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean);
- const scenes=[];
-
- blocks.forEach(block=>{
-  const lines=block.split("\n").map(x=>x.trim()).filter(Boolean);
-  let narration="", visual="", narrationStarted=false;
-
-  lines.forEach(line=>{
-   if(/^(scene|adegan)\s*\d+\s*:?\s*$/i.test(line)) return;
-   if(/^visual\s*:/i.test(line)){
-    visual=line.replace(/^visual\s*:/i,"").trim();
-    narrationStarted=false;
-    return;
-   }
-   if(/^(narration|narasi)\s*:/i.test(line)){
-    narration=line.replace(/^(narration|narasi)\s*:/i,"").trim();
-    narrationStarted=true;
-    return;
-   }
-   if(narrationStarted) narration+=(narration?" ":"")+line;
-   else if(!visual) narration+=(narration?" ":"")+line;
-   else visual+=" "+line;
-  });
-
-  narration=narration.replace(/^(scene|adegan)\s*\d+\s*:?\s*/i,"").trim();
-  if(narration) scenes.push({narration,visual});
- });
-
- if(!scenes.length){
-  alert("Naskah belum terbaca. Pisahkan setiap adegan dengan satu baris kosong.");
-  return;
+function makeScript(){
+ const idea=document.getElementById("idea").value.trim();
+ const duration=Number(document.getElementById("duration").value);
+ const lang=document.getElementById("language").value;
+ if(!idea){alert("Masukkan ide video terlebih dahulu.");return;}
+ const count=Math.max(1,Math.ceil(duration/8));
+ const lines=[];
+ for(let i=0;i<count;i++){
+  const label=lang==="English"?"Scene":"Adegan";
+  const narration=lang==="English"?"Explore the story of "+idea+".":"Mari mengenal kisah "+idea+".";
+  lines.push(label+" "+(i+1)+"\nNarration: "+narration);
  }
-
- const cameraMoves=[
-  "Camera: Wide establishing shot, followed by a slow push toward the subject.",
-  "Camera: Slow lateral tracking shot that reveals the surrounding environment.",
-  "Camera: Gentle cinematic orbit around the main subject.",
-  "Camera: Gradual pull-back to emphasize scale, distance, and isolation."
- ];
-
- const spaceVisuals=[
-  "A solitary rogue planet floats in a vast, nearly black starless expanse, clearly isolated from other celestial bodies.",
-  "Show the planet traveling through deep space with no visible sun or nearby star; only a few tiny, faint distant stars.",
-  "Reveal a restrained blue atmospheric rim tracing the planet's curved edge while the surrounding space remains dark.",
-  "Frame the planet as a lonely, distant world against immense empty cosmic darkness, emphasizing the scale of the universe."
- ];
-
- const result=scenes.map((scene,i)=>{
-  const combined=(scene.narration+" "+scene.visual).toLowerCase();
-  let description=scene.visual;
-
-  if(!description || /ilustrasikan isi narasi|tampilkan detail visual yang menarik/i.test(description)){
-   description=/planet|space|cosmic|universe|star|sun|darkness|atmosphere|ruang angkasa|bintang|matahari|gelap/i.test(combined)
-    ? spaceVisuals[i%spaceVisuals.length]
-    : "Create a cinematic shot that clearly depicts this moment: "+scene.narration;
-  }
-
-  const lighting=/planet|space|cosmic|darkness|starless|ruang angkasa/i.test(combined)
-   ? "Lighting: Very low-key deep-space lighting with a subtle blue rim glow; no bright sunlight."
-   : "Lighting: Controlled cinematic lighting that supports the mood and keeps the subject clearly visible.";
-
-  return "SCENE "+(i+1)+
-   "\nVisual: "+description+
-   "\n"+cameraMoves[i%cameraMoves.length]+
-   "\n"+lighting+
-   "\nMotion: Smooth, slow, stable movement; avoid sudden cuts or distracting motion."+
-   "\nNarration: "+scene.narration;
- }).join("\n\n");
-
- currentStory=result;
- showText("storyOutput",currentStory);
-}
-
-
- let scenes=Math.max(3,Math.ceil(Number(duration)/8));
- let lines=[];
- for(let i=1;i<=scenes;i++){
-  let label=lang==="English"?"Scene":"Adegan";
-  let narration=lang==="English"
-   ? "Explore the story of "+idea+"."
-   : "Mari kita mengenal lebih jauh tentang "+idea+".";
-  lines.push(label+" "+i+"\nVisual: "+idea+". Tampilkan detail visual yang menarik dengan gerakan kamera sinematik.\nNarration: "+narration);
- }
- currentScript="VIDEO IDEA\n"+idea+"\n\nDURATION: "+duration+" seconds\n\n"+lines.join("\n\n");
+ currentScript="VIDEO IDEA\n"+idea+"\nDURATION: "+duration+" seconds\n\n"+lines.join("\n\n");
  showText("scriptOutput",currentScript);
 }
 
 function makeStoryboard(){
- const text=document.getElementById("storyInput").value.trim();
- if(!text){alert("Tempel naskah terlebih dahulu.");return;}
- const chunks=text.split(/(?<=[.!?])\s+/).filter(Boolean);
- currentStory=chunks.map((line,i)=>
- "SCENE "+(i+1)+"\nVisual: Ilustrasikan isi narasi berikut secara sinematik.\nNarration: "+line
- ).join("\n\n");
+ const raw=document.getElementById("storyInput").value.trim();
+ if(!raw){alert("Tempel naskah terlebih dahulu.");return;}
+ const blocks=raw.replace(/\r/g,"").split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean);
+ const camera=[
+  "Wide establishing shot, slow cinematic push-in.",
+  "Slow lateral tracking shot revealing the environment.",
+  "Gentle cinematic orbit around the subject.",
+  "Gradual pull-back emphasizing scale and atmosphere."
+ ];
+ const scenes=[];
+ blocks.forEach((block,i)=>{
+  let narration=[],visual="";
+  block.split("\n").map(x=>x.trim()).filter(Boolean).forEach(line=>{
+   if(/^(scene|adegan)\s*\d+\s*:?\s*$/i.test(line))return;
+   if(/^visual\s*:/i.test(line)){visual=line.replace(/^visual\s*:/i,"").trim();return;}
+   if(/^(narration|narasi)\s*:/i.test(line)){narration.push(line.replace(/^(narration|narasi)\s*:/i,"").trim());return;}
+   narration.push(line.replace(/^(scene|adegan)\s*\d+\s*:\s*/i,""));
+  });
+  const spoken=narration.join(" ").trim();
+  if(!spoken)return;
+  const cosmic=/planet|space|cosmic|universe|star|sun|darkness|atmosphere|ruang angkasa|bintang|matahari|gelap/i.test(spoken);
+  const description=visual|| (cosmic
+   ? ["A solitary rogue planet floating in a vast, starless darkness.","The planet drifting through deep space with no nearby star or sunlight.","A subtle blue atmospheric rim tracing the planet's curved edge.","A lonely distant world surrounded by immense cosmic darkness."][i%4]
+   : "Cinematic visual depicting this exact moment: "+spoken);
+  const lighting=cosmic?"Very dark deep-space lighting with a subtle blue rim glow; no bright sunlight.":"Cinematic lighting that supports the scene's mood.";
+  scenes.push("SCENE "+(scenes.length+1)+"\nVisual: "+description+"\nCamera: "+camera[i%4]+"\nLighting: "+lighting+"\nMotion: Smooth, slow, stable movement.\nNarration: "+spoken);
+ });
+ if(!scenes.length){alert("Naskah belum terbaca. Pisahkan adegan dengan satu baris kosong.");return;}
+ currentStory=scenes.join("\n\n");
  showText("storyOutput",currentStory);
 }
 
 function makePrompt(){
  const visual=document.getElementById("visual").value.trim();
  if(!visual){alert("Masukkan deskripsi visual terlebih dahulu.");return;}
- currentPrompt="Create a cinematic AI video.\n\nVISUAL:\n"+visual+
- "\n\nFORMAT: "+document.getElementById("format").value+
- "\nVISUAL STYLE: "+document.getElementById("style").value+
- "\n\nCAMERA: Smooth cinematic camera movement.\nLIGHTING: Professional cinematic lighting.\nQUALITY: High detail, coherent motion, polished composition.";
+ currentPrompt="Create a cinematic AI video.\n\nVISUAL: "+visual+"\nFORMAT: "+document.getElementById("format").value+"\nSTYLE: "+document.getElementById("style").value+"\nCAMERA: Smooth cinematic camera movement.\nLIGHTING: Professional cinematic lighting.\nQUALITY: High detail, coherent motion, polished composition.";
  showText("videoOutput",currentPrompt);
 }
 
 function makeAudioGuide(){
  const narration=document.getElementById("narration").value.trim();
  if(!narration){alert("Masukkan teks narasi terlebih dahulu.");return;}
- currentVoice="NARRATION:\n"+narration+
- "\n\nVOICE STYLE:\n"+document.getElementById("voiceType").value+
- "\n\nBACKGROUND MUSIC:\n"+document.getElementById("music").value+
- "\n\nINSTRUCTION:\nSpeak clearly and naturally. Preserve the narration exactly. Do not add or remove words.";
+ currentVoice="NARRATION:\n"+narration+"\n\nVOICE STYLE:\n"+document.getElementById("voiceType").value+"\n\nBACKGROUND MUSIC:\n"+document.getElementById("music").value+"\n\nINSTRUCTION:\nSpeak clearly and naturally. Preserve the narration exactly. Do not add or remove words.";
  showText("voiceOutput",currentVoice);
-}
-
-function showText(id,text){
- const el=document.getElementById(id);
- el.style.display="block";
- el.textContent=text;
 }
 
 function copyOutput(id){
  const text=document.getElementById(id).textContent;
  if(!text){alert("Belum ada hasil untuk disalin.");return;}
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text).then(()=>alert("Berhasil disalin!")).catch(()=>fallbackCopy(text));
- }else fallbackCopy(text);
-}
-function fallbackCopy(text){
  const area=document.createElement("textarea");
- area.value=text;document.body.appendChild(area);
- area.select();
- try{document.execCommand("copy");alert("Berhasil disalin!");}
- catch(e){alert("Tidak bisa menyalin otomatis. Pilih dan salin teks hasilnya.");}
+ area.value=text;document.body.appendChild(area);area.select();
+ try{document.execCommand("copy");alert("Teks berhasil disalin.");}
+ catch(e){alert("Salin teks secara manual.");}
  area.remove();
 }
 
 function getProjects(){
- try{return JSON.parse(localStorage.getItem(KEY))||[];}
- catch(e){return [];}
+ try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}
 }
-function saveProjects(data){
- localStorage.setItem(KEY,JSON.stringify(data));
-}
+function saveProjects(data){localStorage.setItem(KEY,JSON.stringify(data));}
 
 function saveCurrent(){
  const idea=document.getElementById("idea").value.trim();
@@ -362,16 +264,9 @@ function saveCurrent(){
  const name=prompt("Nama proyek:","Proyek Baru");
  if(name===null)return;
  const projects=getProjects();
- projects.unshift({
-  id:Date.now(),name:name||"Proyek Baru",idea,
-  script:currentScript,story:currentStory,
-  prompt:currentPrompt,voice:currentVoice,
-  date:new Date().toLocaleString("id-ID")
- });
- try{
-  saveProjects(projects);
-  alert("Proyek berhasil disimpan!");
- }catch(e){alert("Penyimpanan gagal. Ruang browser mungkin penuh.");}
+ projects.unshift({id:Date.now(),name:name||"Proyek Baru",idea,script:currentScript,story:currentStory,prompt:currentPrompt,voice:currentVoice,date:new Date().toLocaleString("id-ID")});
+ try{saveProjects(projects);alert("Proyek berhasil disimpan.");}
+ catch(e){alert("Penyimpanan gagal. Periksa ruang browser.");}
 }
 
 function showProjects(){
@@ -380,67 +275,50 @@ function showProjects(){
  const projects=getProjects();
  if(!projects.length){area.textContent="Belum ada proyek tersimpan.";return;}
  projects.forEach(p=>{
-  const card=document.createElement("div");
-  card.className="card";
-  const title=document.createElement("h3");
-  title.textContent=p.name;
-  const date=document.createElement("p");
-  date.className="muted";date.textContent=p.date;
-  const desc=document.createElement("p");
-  desc.className="muted";desc.textContent=p.idea;
+  const card=document.createElement("div");card.className="card";
+  const title=document.createElement("b");title.textContent=p.name;
+  const date=document.createElement("p");date.className="muted";date.textContent=p.date||"";
+  const desc=document.createElement("p");desc.className="muted";desc.textContent=p.idea||"";
   const actions=document.createElement("div");actions.className="actions";
   const open=document.createElement("button");open.textContent="Buka";
   open.onclick=()=>{
    document.getElementById("idea").value=p.idea||"";
-   currentScript=p.script||"";currentStory=p.story||"";
-   currentPrompt=p.prompt||"";currentVoice=p.voice||"";
+   currentScript=p.script||"";currentStory=p.story||"";currentPrompt=p.prompt||"";currentVoice=p.voice||"";
    if(currentScript)showText("scriptOutput",currentScript);
-   if(currentStory){document.getElementById("storyInput").value=currentScript;showText("storyOutput",currentStory);}
+   if(currentStory){document.getElementById("storyInput").value=currentStory;showText("storyOutput",currentStory);}
    if(currentPrompt)showText("videoOutput",currentPrompt);
    if(currentVoice)showText("voiceOutput",currentVoice);
    openTab("script");
   };
-  const del=document.createElement("button");del.textContent="Hapus";del.className="danger";
-  del.onclick=()=>{
-   if(confirm("Hapus proyek ini?")){
-    saveProjects(getProjects().filter(x=>x.id!==p.id));showProjects();
-   }
-  };
+  const del=document.createElement("button");del.className="danger";del.textContent="Hapus";
+  del.onclick=()=>{if(confirm("Hapus proyek ini?")){saveProjects(getProjects().filter(x=>x.id!==p.id));showProjects();}};
   actions.append(open,del);card.append(title,date,desc,actions);area.appendChild(card);
  });
 }
 
 function updateProgress(){
- const checks=[...document.querySelectorAll('#checklist input')];
- const done=checks.filter(c=>c.checked).length;
+ const checks=[...document.querySelectorAll("#checklist input")];
+ const done=checks.filter(x=>x.checked).length;
  document.getElementById("progress").textContent=done+" dari "+checks.length+" langkah selesai.";
 }
 
-function downloadFile(filename,content,type){
+function downloadFile(name,content,type){
  const blob=new Blob([content],{type});
  const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download=filename;a.click();
- URL.revokeObjectURL(url);
+ const a=document.createElement("a");a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
 function exportProject(){
  const name=document.getElementById("projectName").value.trim()||"Bangun-AI-Project";
- const content="BANGUN AI VIDEO STUDIO\n"+name+
- "\n\nIDE:\n"+document.getElementById("idea").value+
- "\n\nSCRIPT:\n"+currentScript+
- "\n\nSTORYBOARD:\n"+currentStory+
- "\n\nVIDEO PROMPT:\n"+currentPrompt+
- "\n\nVOICE & MUSIC:\n"+currentVoice;
+ const content="BANGUN AI VIDEO STUDIO\n"+name+"\n\nIDE:\n"+document.getElementById("idea").value+"\n\nSCRIPT:\n"+currentScript+"\n\nSTORYBOARD:\n"+currentStory+"\n\nVIDEO PROMPT:\n"+currentPrompt+"\n\nVOICE & MUSIC:\n"+currentVoice;
  downloadFile(name.replace(/[^a-z0-9-_]/gi,"-")+".txt",content,"text/plain");
- showText("exportOutput","File proyek sedang disiapkan untuk diunduh.");
+ showText("exportOutput","File ekspor telah disiapkan.");
 }
-
 function downloadData(){
  downloadFile("bangun-ai-backup.json",JSON.stringify(getProjects(),null,2),"application/json");
- showText("exportOutput","Cadangan proyek berhasil disiapkan.");
+ showText("exportOutput","File cadangan telah disiapkan.");
 }
-
 showProjects();
 </script>
 </body>
