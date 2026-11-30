@@ -223,62 +223,7 @@ async function makeScript(){
  }
 }
 
-function makeStoryboard(){
- const raw=document.getElementById("storyInput").value.trim();
- if(!raw){alert("Naskah belum tersedia.");return;}
- const blocks=raw.replace(/\r/g,"").split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean);
- const cameras=[
-  "Wide establishing shot, slow cinematic push-in.",
-  "Slow lateral tracking shot revealing the environment.",
-  "Gentle cinematic orbit around the subject.",
-  "Gradual pull-back emphasizing scale and atmosphere."
- ];
- const scenes=[];
- blocks.forEach((block,i)=>{
-  let narration=[],visual="",title="";
-  block.split("\n").map(x=>x.trim()).filter(Boolean).forEach(line=>{
-   if(/^(scene|adegan)\s*\d+\s*$/i.test(line))return;
-   if(/^(video title|title|judul)\s*:/i.test(line)){
-    title=line.replace(/^(video title|title|judul)\s*:/i,"").trim();return;
-   }
-   if(/^visual\s*:/i.test(line)){
-    visual=line.replace(/^visual\s*:/i,"").trim();return;
-   }
-   if(/^(narration|narasi)\s*:/i.test(line)){
-    const n=line.replace(/^(narration|narasi)\s*:/i,"").trim();
-    if(n&&!/^video title\s*:/i.test(n))narration.push(n);
-    return;
-   }
-   if(/^(video idea|duration|target duration|language|scene plan)\s*:/i.test(line))return;
-   if(i===0&&/^(the mystery of|video title:)/i.test(line))return;
-   narration.push(line);
-  });
-  let spoken=narration.join(" ").trim();
-  if(!spoken&&title){
-   spoken="Somewhere in the darkness, a lonely planet drifts beyond the reach of every star.";
-  }
-  if(!spoken&&!visual)return;
-  const cosmic=/planet|space|cosmic|universe|star|sun|darkness|atmosphere|ruang angkasa|bintang|matahari/i.test(spoken+" "+visual);
-  const defaults=[
-   "A solitary rogue planet floating in vast starless darkness.",
-   "The planet drifting through deep space, revealing its frozen surface.",
-   "A subtle blue atmospheric rim tracing the planet's curved edge.",
-   "A distant lonely world surrounded by immense cosmic darkness."
-  ];
-  const description=visual||(cosmic?defaults[i%4]:"Cinematic visual depicting this story moment: "+spoken);
-  scenes.push(
-   "SCENE "+(scenes.length+1)+
-   "\nVisual: "+description+
-   "\nCamera: "+cameras[i%cameras.length]+
-   "\nLighting: "+(cosmic?"Deep-space darkness with subtle blue rim light.":"Cinematic lighting supporting the scene mood.")+
-   "\nMotion: Smooth, stable, coherent movement."+
-   "\nNarration: "+spoken
-  );
- });
- if(!scenes.length){alert("Naskah belum terbaca.");return;}
- currentStory=scenes.join("\n\n");
- showText("storyOutput",currentStory);
-}
+
 
 function sendStoryboardToVideo(){
  if(!currentStory)currentStory=document.getElementById("storyOutput").textContent.trim();
@@ -286,6 +231,92 @@ function sendStoryboardToVideo(){
  openTab("video");
  makeScenePrompts();
 }
+
+window.makeStoryboard = function(){
+  try {
+    const raw = document.getElementById("storyInput").value.trim();
+
+    if (!raw) {
+      alert("Naskah belum tersedia. Buat naskah terlebih dahulu.");
+      return;
+    }
+
+    const blocks = raw
+      .replace(/\r/g, "")
+      .split(/\n\s*\n+/)
+      .map(x => x.trim())
+      .filter(Boolean);
+
+    const cameras = [
+      "Wide establishing shot, slow cinematic push-in.",
+      "Slow lateral tracking shot revealing the environment.",
+      "Gentle cinematic orbit around the subject.",
+      "Gradual pull-back emphasizing scale and atmosphere."
+    ];
+
+    const scenes = [];
+
+    blocks.forEach((block, i) => {
+      let lines = block.split("\n").map(x => x.trim()).filter(Boolean);
+      let visual = "";
+      let narration = [];
+      let title = "";
+
+      lines.forEach(line => {
+        if (/^(scene|adegan)\s*\d+/i.test(line)) return;
+
+        if (/^(video title|title|judul)\s*:/i.test(line)) {
+          title = line.replace(/^(video title|title|judul)\s*:/i, "").trim();
+          return;
+        }
+
+        if (/^visual\s*:/i.test(line)) {
+          visual = line.replace(/^visual\s*:/i, "").trim();
+          return;
+        }
+
+        if (/^(narration|narasi)\s*:/i.test(line)) {
+          const n = line.replace(/^(narration|narasi)\s*:/i, "").trim();
+          if (n && !/^video title\s*:/i.test(n)) narration.push(n);
+          return;
+        }
+
+        if (/^(camera|lighting|motion)\s*:/i.test(line)) return;
+        if (/^(video idea|duration|language)\s*:/i.test(line)) return;
+
+        narration.push(line);
+      });
+
+      let spoken = narration.join(" ").trim();
+
+      if (!spoken && title) {
+        spoken = "Somewhere in the darkness, a lonely planet drifts beyond the reach of every star.";
+      }
+
+      if (!spoken && !visual) return;
+
+      scenes.push(
+        "SCENE " + (scenes.length + 1) +
+        "\nVisual: " + (visual || "Cinematic visual illustrating the story.") +
+        "\nCamera: " + cameras[i % cameras.length] +
+        "\nLighting: Deep-space darkness with subtle blue rim light." +
+        "\nMotion: Smooth, stable, coherent movement." +
+        "\nNarration: " + spoken
+      );
+    });
+
+    if (!scenes.length) {
+      alert("Naskah belum bisa dibaca. Periksa isi naskah.");
+      return;
+    }
+
+    currentStory = scenes.join("\n\n");
+    showText("storyOutput", currentStory);
+
+  } catch (error) {
+    alert("Storyboard gagal dibuat: " + error.message);
+  }
+};
 
 function makeScenePrompts(){
  if(!currentStory)currentStory=document.getElementById("storyOutput").textContent.trim();
