@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <title>Bangun AI Video Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #10131d;
+      color: #f5f6fa;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 22px 18px;
+      border-bottom: 1px solid #292e40;
+      background: #171b29;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: bold;
+      color: #8b9cff;
+    }
+
+    .subtitle {
+      color: #a4a9bb;
+      font-size: 13px;
+      margin-top: 7px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 24px 16px 40px;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #a4a9bb;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 7px 11px;
+      border-radius: 20px;
+      background: #17372e;
+      color: #70e2b1;
+      font-size: 12px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      margin-bottom: 14px;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .tool {
+      background: #1b2030;
+      border: 1px solid #30374b;
+      border-radius: 14px;
+      padding: 18px 14px;
+      min-height: 125px;
+    }
+
+    .tool .icon {
+      font-size: 27px;
+      margin-bottom: 13px;
+    }
+
+    .tool h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .tool p {
+      color: #a4a9bb;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .workspace {
+      margin-top: 27px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #30374b;
+      background: #1b2030;
+    }
+
+    .workspace h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid #3b4258;
+      background: #10131d;
+      color: white;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #8294ff;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: none;
+      border-radius: 9px;
+      background: #7186ff;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:active {
+      opacity: 0.8;
+    }
+
+    #result {
+      display: none;
+      margin-top: 14px;
+      padding: 13px;
+      background: #10131d;
+      border-radius: 9px;
+      color: #a4a9bb;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      color: #737b91;
+      padding: 25px 10px;
+      font-size: 12px;
+    }
+
+    @media (min-width: 650px) {
+      .tools {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">✦ BANGUN AI VIDEO STUDIO</div>
+    <div class="subtitle">Your AI-powered video production workspace</div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h1>Selamat Datang!</h1>
+      <p>
+        Buat video dengan bantuan AI.
+        Dari ide, naskah, storyboard, hingga produksi
+        dan ekspor video dalam satu workspace.
+      </p>
+      <span class="status">● Prototype aktif</span>
+    </section>
+
+    <h2 class="section-title">Studio Tools</h2>
+
+    <section class="tools">
+      <div class="tool">
+        <div class="icon">📝</div>
+        <h3>AI Script</h3>
+        <p>Buat ide dan naskah video.</p>
+      </div>
+
+      <div class="tool">
+        <div class="icon">🎬</div>
+        <h3>Storyboard</h3>
+        <p>Susun adegan dan alur visual.</p>
+      </div>
+
+      <div class="tool">
+        <div class="icon">🎥</div>
+        <h3>Video Generator</h3>
+        <p>Persiapan generasi video AI.</p>
+      </div>
+
+      <div class="tool">
+        <div class="icon">🎙️</div>
+        <h3>Voice & Music</h3>
+        <p>Narasi, suara, dan musik.</p>
+      </div>
+
+      <div class="tool">
+        <div class="icon">✂️</div>
+        <h3>Auto Editor</h3>
+        <p>Perakitan dan penyuntingan video.</p>
+      </div>
+
+      <div class="tool">
+        <div class="icon">📤</div>
+        <h3>Export Studio</h3>
+        <p>Persiapan video untuk berbagai platform.</p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <h2>Quick Workspace</h2>
+      <textarea id="idea"
+        placeholder="Tuliskan ide video yang ingin kamu buat..."></textarea>
+
+      <button onclick="createProject()">
+        Buat Proyek
+      </button>
+
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <footer>
+    Bangun AI Video Studio © 2026
+    <br>
+    Built for creative automation.
+  </footer>
+
+  <script>
+    function createProject() {
+      const idea = document.getElementById("idea").value.trim();
+      const result = document.getElementById("result");
+
+      if (!idea) {
+        result.style.display = "block";
+        result.textContent = "Silakan tuliskan ide video terlebih dahulu.";
+        return;
+      }
+
+      result.style.display = "block";
+      result.textContent =
+        "Proyek berhasil dibuat dalam sesi ini! " +
+        "Ide kamu: " + idea +
+        ". Fitur penyimpanan dan integrasi AI akan ditambahkan pada tahap berikutnya.";
+    }
+  </script>
+</body>
+</html>
