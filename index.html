@@ -253,23 +253,132 @@
     Built for creative automation.
   </footer>
 
-  <script>
-    function createProject() {
-      const idea = document.getElementById("idea").value.trim();
-      const result = document.getElementById("result");
+  
+<script>
+  const STORAGE_KEY = "bangun_ai_projects";
 
-      if (!idea) {
-        result.style.display = "block";
-        result.textContent = "Silakan tuliskan ide video terlebih dahulu.";
-        return;
-      }
+  function getProjects() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveProjects(projects) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+  }
+
+  function showProjects() {
+    let area = document.getElementById("savedProjects");
+
+    if (!area) {
+      area = document.createElement("div");
+      area.id = "savedProjects";
+      area.style.marginTop = "20px";
+      document.querySelector(".workspace").appendChild(area);
+    }
+
+    area.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "📁 Proyek Tersimpan";
+    heading.style.marginBottom = "12px";
+    area.appendChild(heading);
+
+    const projects = getProjects();
+
+    if (projects.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "Belum ada proyek tersimpan.";
+      empty.style.color = "#a4a9bb";
+      area.appendChild(empty);
+      return;
+    }
+
+    projects.forEach(project => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:#10131d;padding:13px;margin-bottom:10px;border-radius:9px;border:1px solid #30374b";
+
+      const name = document.createElement("strong");
+      name.textContent = project.name;
+      card.appendChild(name);
+
+      const date = document.createElement("p");
+      date.textContent = project.date;
+      date.style.cssText =
+        "color:#737b91;font-size:11px;margin:6px 0";
+      card.appendChild(date);
+
+      const preview = document.createElement("p");
+      preview.textContent = project.idea;
+      preview.style.cssText =
+        "color:#a4a9bb;font-size:12px;line-height:1.5";
+      card.appendChild(preview);
+
+      const open = document.createElement("button");
+      open.textContent = "Buka Proyek";
+      open.onclick = () => {
+        document.getElementById("idea").value = project.idea;
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").textContent =
+          "Proyek berhasil dibuka: " + project.name;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      card.appendChild(open);
+
+      const remove = document.createElement("button");
+      remove.textContent = "Hapus Proyek";
+      remove.style.background = "#9b414b";
+      remove.onclick = () => {
+        if (confirm("Yakin ingin menghapus proyek ini?")) {
+          saveProjects(getProjects().filter(p => p.id !== project.id));
+          showProjects();
+        }
+      };
+      card.appendChild(remove);
+
+      area.appendChild(card);
+    });
+  }
+
+  function createProject() {
+    const idea = document.getElementById("idea").value.trim();
+    const result = document.getElementById("result");
+
+    if (!idea) {
+      result.style.display = "block";
+      result.textContent = "Silakan tuliskan ide video terlebih dahulu.";
+      return;
+    }
+
+    const projects = getProjects();
+
+    const project = {
+      id: Date.now(),
+      name: "Proyek " + (projects.length + 1),
+      idea: idea,
+      date: new Date().toLocaleString("id-ID")
+    };
+
+    try {
+      projects.unshift(project);
+      saveProjects(projects);
 
       result.style.display = "block";
+      result.textContent = "Proyek berhasil disimpan di browser!";
+
+      showProjects();
+    } catch (error) {
+      result.style.display = "block";
       result.textContent =
-        "Proyek berhasil dibuat dalam sesi ini! " +
-        "Ide kamu: " + idea +
-        ". Fitur penyimpanan dan integrasi AI akan ditambahkan pada tahap berikutnya.";
+        "Penyimpanan gagal. Periksa ruang penyimpanan browser.";
     }
-  </script>
+  }
+
+  showProjects();
+</script>
+
 </body>
 </html>
