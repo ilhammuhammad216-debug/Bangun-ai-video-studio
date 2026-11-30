@@ -123,6 +123,50 @@ async function makeScript(){
  const oldText=btn.textContent;
 
  btn.disabled=true;
+ btn.textContent="Groq sedang membuat naskah...";
+
+ try{
+   const response=await fetch(
+     "https://bangun-ai-backend.ilhammuhammad216.workers.dev/api/script",
+     {
+       method:"POST",
+       headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({idea,duration,language})
+     }
+   );
+
+   const data=await response.json();
+
+   if(!response.ok || !data.success){
+     throw new Error(data.details || data.error || "Groq gagal.");
+   }
+
+   currentScript=data.script;
+   showText("scriptOutput",currentScript);
+
+   // Otomatis kirim naskah ke Storyboard
+   document.getElementById("storyInput").value=currentScript;
+
+   // Otomatis buat storyboard
+   makeStoryboard();
+
+   // Buka bagian Storyboard
+   openTab("storyboard");
+
+ }catch(error){
+   showText("scriptOutput","GAGAL MEMBUAT NASKAH\n"+error.message);
+ }finally{
+   btn.disabled=false;
+   btn.textContent=oldText;
+ }
+}
+
+
+
+ const btn=document.querySelector('#script button[onclick="makeScript()"]');
+ const oldText=btn.textContent;
+
+ btn.disabled=true;
  btn.textContent="Gemini sedang membuat naskah...";
 
  try{
